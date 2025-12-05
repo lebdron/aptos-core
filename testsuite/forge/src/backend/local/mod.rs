@@ -118,10 +118,12 @@ impl LocalFactory {
         rng: R,
         number_of_validators: NonZeroUsize,
         number_of_fullnodes: usize,
+        number_of_public_fullnodes: usize,
         version: &Version,
         genesis_framework: Option<ReleaseBundle>,
         init_config: Option<InitConfigFn>,
         vfn_config: Option<NodeConfig>,
+        pfn_config: Option<NodeConfig>,
         init_genesis_stake: Option<InitGenesisStakeFn>,
         init_genesis_config: Option<InitGenesisConfigFn>,
         guard: ActiveNodesGuard,
@@ -160,6 +162,16 @@ impl LocalFactory {
                 .add_validator_fullnode(version, vfn_override_config.clone(), *validator_peer_id)
                 .unwrap();
         }
+
+        let pfn_config = pfn_config.unwrap_or_else(NodeConfig::get_default_pfn_config);
+        let pfn_override_config = OverrideNodeConfig::new_with_default_base(pfn_config);
+
+        for _ in 0..number_of_public_fullnodes {
+            let _ = swarm
+                .add_full_node(version, pfn_override_config.clone())
+                .await
+                .unwrap();
+        }
         swarm.wait_all_alive(Duration::from_secs(60)).await?;
 
         Ok(swarm)
@@ -177,6 +189,7 @@ impl Factory for LocalFactory {
         rng: &mut StdRng,
         num_validators: NonZeroUsize,
         num_fullnodes: usize,
+        num_public_fullnodes: usize,
         version: &Version,
         _genesis_version: &Version,
         genesis_config: Option<&GenesisConfig>,
@@ -203,8 +216,10 @@ impl Factory for LocalFactory {
                 rng,
                 num_validators,
                 num_fullnodes,
+                num_public_fullnodes,
                 version,
                 framework,
+                None,
                 None,
                 None,
                 None,

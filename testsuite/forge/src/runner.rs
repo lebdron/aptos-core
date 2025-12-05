@@ -282,6 +282,7 @@ impl<'cfg, F: Factory> Forge<'cfg, F> {
                 &mut rng,
                 self.tests.initial_validator_count,
                 self.tests.initial_fullnode_count,
+                self.tests.initial_public_fullnode_count,
                 &initial_version,
                 &genesis_version,
                 self.tests.genesis_config.as_ref(),

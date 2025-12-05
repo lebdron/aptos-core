@@ -26,6 +26,8 @@ pub struct ForgeConfig {
     /// The initial number of fullnodes to spawn when the test harness creates a swarm
     pub initial_fullnode_count: usize,
 
+    pub initial_public_fullnode_count: usize,
+
     /// The initial version to use when the test harness creates a swarm
     pub initial_version: InitialVersion,
 
@@ -111,6 +113,11 @@ impl ForgeConfig {
 
     pub fn with_initial_fullnode_count(mut self, initial_fullnode_count: usize) -> Self {
         self.initial_fullnode_count = initial_fullnode_count;
+        self
+    }
+
+    pub fn with_initial_public_fullnode_count(mut self, initial_public_fullnode_count: usize) -> Self {
+        self.initial_public_fullnode_count = initial_public_fullnode_count;
         self
     }
 
@@ -343,6 +350,7 @@ impl Default for ForgeConfig {
             network_tests: vec![],
             initial_validator_count: NonZeroUsize::new(1).unwrap(),
             initial_fullnode_count: 0,
+            initial_public_fullnode_count: 0,
             initial_version: InitialVersion::Oldest,
             genesis_config: None,
             genesis_helm_config_fn: None,

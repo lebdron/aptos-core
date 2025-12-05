@@ -50,6 +50,8 @@ struct Args {
     num_validators: Option<usize>,
     #[clap(long)]
     num_validator_fullnodes: Option<usize>,
+    #[clap(long)]
+    num_public_fullnodes: Option<usize>,
     #[clap(
         long,
         help = "Specify a test suite to run",
@@ -269,6 +271,9 @@ fn main() -> Result<()> {
             }
             if let Some(num_validator_fullnodes) = args.num_validator_fullnodes {
                 test_suite = test_suite.with_initial_fullnode_count(num_validator_fullnodes)
+            }
+            if let Some(num_public_fullnodes) = args.num_public_fullnodes {
+                test_suite = test_suite.with_initial_public_fullnode_count(num_public_fullnodes)
             }
 
             // Run the test suite

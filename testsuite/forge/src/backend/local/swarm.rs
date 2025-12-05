@@ -198,6 +198,7 @@ impl LocalSwarm {
             .map(|validator| {
                 let mut validator_override_config =
                     OverrideNodeConfig::load_config(validator.config_path())?;
+                validator_override_config.save_config(validator.config_path().with_extension("yaml.bak"))?;
                 let validator_config = validator_override_config.override_config_mut();
 
                 // Grab the public network config from the validator and insert it into the VFN's config
